@@ -8,8 +8,8 @@ require('dotenv').config();
 module.exports = (config) => {
   require('dotenv').config();
 
-  config.addGlobalData('UMAMI_URL', process.env.UMAMI_URL);
-  config.addGlobalData('UMAMI_WEBSITE_ID', process.env.UMAMI_WEBSITE_ID);
+  config.addGlobalData('POSTHOG_PROJECT_TOKEN', process.env.POSTHOG_PROJECT_TOKEN);
+  config.addGlobalData('POSTHOG_HOST', process.env.POSTHOG_HOST || 'https://eu.i.posthog.com');
 
   config.addGlobalData('CLOUDFLARE_TOKEN', process.env.CLOUDFLARE_TOKEN);
 
@@ -43,7 +43,6 @@ module.exports = (config) => {
 
     return self.renderToken(tokens, idx, options);
   };
-
 
   config.setLibrary("md", md);
 
