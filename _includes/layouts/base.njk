@@ -10,14 +10,55 @@
   <link rel="shortcut icon" href="{{ '/static/img/favicon.ico' | url }}" type="image/x-icon">
   <link rel="stylesheet" href="{{ '/static/css/main.css' | url }}" media="all">
 
-  <script async defer src="{{ UMAMI_URL }}" data-website-id="{{ UMAMI_WEBSITE_ID }}"></script>
-
+  <script
+    defer
+    src="{{ '/static/js/posthog-consent.js' | url }}"
+    data-project-token="{{ POSTHOG_PROJECT_TOKEN }}"
+    data-api-host="{{ POSTHOG_HOST }}"
+  ></script>
 </head>
 <body>
   {% include 'components/navbar.njk' %}
   {# {% include "banner.njk" %} #}
   {{ content | safe }}
   {% include 'components/footer.njk' %}
+
+  <aside
+    id="cookie-consent"
+    class="cookie-consent"
+    role="dialog"
+    aria-label="Cookie and analytics preferences"
+    aria-describedby="cookie-consent-description"
+    hidden
+  >
+    <div class="cookie-consent__content">
+      <div class="cookie-consent__text">
+        <h2>Your privacy matters</h2>
+        <p id="cookie-consent-description">
+          This blog uses analytics to understand visitor activity and improve
+          the experience. You can choose whether to allow optional tracking.
+        </p>
+      </div>
+
+      <div class="cookie-consent__actions">
+        <button
+          type="button"
+          id="cookie-consent-reject"
+          class="cookie-consent__button cookie-consent__button--reject"
+        >
+          Reject optional tracking
+        </button>
+
+        <button
+          type="button"
+          id="cookie-consent-accept"
+          class="cookie-consent__button cookie-consent__button--accept"
+        >
+          Accept optional tracking
+        </button>
+      </div>
+    </div>
+  </aside>
 
   <script>
   (function() {
@@ -43,11 +84,13 @@
       changeDarkToggleBtnIcon();
     }
 
-    ham.addEventListener('click', () => {
-      menu.classList.toggle('navbar__mobile-links--open');
-      let prevState = JSON.parse(ham.getAttribute('aria-expanded'));
-      ham.setAttribute('aria-expanded', !prevState);
-    });
+    if (ham && menu) {
+      ham.addEventListener('click', () => {
+        menu.classList.toggle('navbar__mobile-links--open');
+        let prevState = JSON.parse(ham.getAttribute('aria-expanded'));
+        ham.setAttribute('aria-expanded', !prevState);
+      });
+    }
 
     darkToggleButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -65,6 +108,5 @@
   </script>
 
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ CLOUDFLARE_TOKEN }}"}'></script>
-  
 </body>
 </html>

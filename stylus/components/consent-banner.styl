@@ -1,0 +1,108 @@
+.cookie-consent
+  position fixed
+  bottom 0
+  left 0
+  right 0
+  z-index 1000
+  padding 1.25rem
+  padding-bottom calc(1.25rem + env(safe-area-inset-bottom))
+  color text_color
+  background bg_color
+  border-top 2px solid primary_color
+  box-shadow 0 -4px 20px rgba(0, 0, 0, 0.15)
+
+  &[hidden]
+    display none
+
+  &__content
+    max-width 1200px
+    margin 0 auto
+    display flex
+    flex-direction column
+    gap 1rem
+
+  &__text
+    flex 1
+
+    h2
+      margin 0 0 0.5rem
+      font-size 1.125rem
+
+    p
+      margin 0
+      font-size 0.9rem
+      line-height 1.6
+
+  &__actions
+    display flex
+    flex-direction column
+    gap 0.75rem
+
+  &__button
+    width 100%
+    padding 0.65rem 1.25rem
+    border-radius 9999px
+    font-family inherit
+    font-size 0.9rem
+    font-weight 600
+    cursor pointer
+    transition background 0.2s ease, color 0.2s ease, border-color 0.2s ease
+
+    &:focus-visible
+      outline 2px solid primary_color
+      outline-offset 3px
+
+    &--accept
+      color white
+      background primary_color
+      border 1px solid primary_color
+
+      &:hover
+        background darken(primary_color, 10%)
+        border-color darken(primary_color, 10%)
+
+    &--reject
+      color text_color
+      background transparent
+      border 1px solid alpha(text_color, 0.4)
+
+      &:hover
+        background alpha(text_color, 0.08)
+
+body.dark
+  .cookie-consent
+    color text_color_dark
+    background bg_color_dark
+    border-top-color primary_color_dark
+
+    &__button
+      &--accept
+        color bg_color_dark
+        background primary_color_dark
+        border-color primary_color_dark
+
+        &:hover
+          background lighten(primary_color_dark, 10%)
+          border-color lighten(primary_color_dark, 10%)
+
+      &--reject
+        color text_color_dark
+        border-color alpha(text_color_dark, 0.4)
+
+        &:hover
+          background alpha(text_color_dark, 0.1)
+
+@media (min-width: breakpoints.sm)
+  .cookie-consent
+    &__content
+      flex-direction row
+      align-items center
+      justify-content space-between
+
+    &__actions
+      flex-direction row
+      flex-shrink 0
+
+    &__button
+      width auto
+      white-space nowrap
